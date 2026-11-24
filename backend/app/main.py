@@ -66,6 +66,8 @@ def security_check():
         raise RuntimeError('JWT_SECRET must be a random value of at least 32 characters in production')
     warnings = []
     import os
+import utils.transport
+import utils.session
     for name in ('MYSQL_PASSWORD', 'MYSQL_ROOT_PASSWORD', 'DATABASE_URL', 'ADMIN_PASSWORD'):
         if any(x in (os.environ.get(name) or '') for x in EXAMPLE_SECRETS):
             warnings.append(name)
